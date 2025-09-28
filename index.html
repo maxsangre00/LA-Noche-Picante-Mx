@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="style.css" />
+<title>La Noche Picante Mx</title>
+</head>
+<body>
+
+<h1>🔥 La Noche Picante Mx 🔥</h1>
+<audio id="sound1" src="sonido/juego1.mp4"></audio>
+<audio id="sound2" src="sonido/juego2.mp3"></audio>
+<audio id="sound3" src="sonido/juego3.mp3"></audio>
+<audio id="sound4" src="sonido/juego4.mp4"></audio>
+<audio id="sound5" src="sonido/juego5.mp3"></audio>
+<audio id="sound6" src="sonido/juego6.mp3"></audio>
+
+
+<button id="startBtn">Iniciar</button>
+
+<div class="mazos" id="mazos">
+  <div class="mazo verde" data-color="verde">Verde <span class="mx">Mx</span></div>
+  <div class="mazo amarillo" data-color="amarillo">Amarillo <span class="mx">Mx</span></div>
+  <div class="mazo rojo" data-color="rojo">Rojo <span class="mx">Mx</span></div>
+</div>
+
+<div id="carta" style="display:none;"><span class="carta-texto"></span></div>
+<button id="volverBtn" style="display:none;">Volver</button>
+<button id="exitBtn">Salir del Juego</button>
+
+<!-- Carta -->
+<div id="carta" style="display:none;">
+  <span class="carta-texto"></span>
+</div>
+
+<!-- Botón volver -->
+<button id="volverBtn" style="display:none;">Volver</button>
+
+
+<!-- Sonidos -->
+
+
+<script src="game.js"></script>
+</body>
+</html>

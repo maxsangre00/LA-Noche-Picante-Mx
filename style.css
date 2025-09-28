@@ -1,0 +1,168 @@
+  body {
+    background: radial-gradient(circle at center, #1a1a1a, #000);
+    color: white;
+    font-family: 'Trebuchet MS', sans-serif;
+    text-align: center;
+    padding: 5vw 3vw;
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    margin-bottom: 5vh;
+    text-shadow: 0 0 12px #ff0040;
+  }
+
+  /* Botón iniciar */
+  #startBtn {
+    background: linear-gradient(45deg, #ff0040, #ff9900);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: bold;
+    border-radius: 50px;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 25px rgba(255,0,80,0.8);
+  }
+  #startBtn:hover {
+    transform: scale(1.15) rotate(3deg);
+    box-shadow: 0 0 40px rgba(255,140,0,1);
+  }
+  .glowPulse {
+    animation: pulseGlow 1.8s infinite;
+  }
+  @keyframes pulseGlow {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 20px rgba(255,0,80,0.7), 0 0 40px rgba(255,100,0,0.4);
+    }
+    50% {
+      transform: scale(1.08);
+      box-shadow: 0 0 35px rgba(255,0,80,1), 0 0 70px rgba(255,140,0,0.8);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 20px rgba(255,0,80,0.7), 0 0 40px rgba(255,100,0,0.4);
+    }
+  }
+
+  #exitBtn {
+    margin-top: 10vh;
+    background: #222;
+    border: 2px solid #ff0040;
+    padding: 0.8rem 2rem;
+    color: #ff0040;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  }
+
+  .mazos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5vw;
+    margin-top: 5vh;
+  }
+  .mazo {
+    width: clamp(120px, 25vw, 200px);
+    height: clamp(160px, 30vw, 240px);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: #fff;
+    opacity: 0.8;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .mazo.active {
+    transform: scale(1.15);
+    opacity: 1;
+    box-shadow: 0 0 25px yellow;
+  }
+  .verde { background: linear-gradient(135deg, #006400, #00cc44); }
+  .amarillo { background: linear-gradient(135deg, #ffd700, #ffaa00); color:#222;}
+  .rojo { background: linear-gradient(135deg, #ff0000, #cc0066); }
+  .mx {
+    font-family: 'Cursive', 'Brush Script MT', sans-serif;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    font-weight: bold;
+    margin-left: 5px;
+  }
+  .verde .mx { color: #00ff88; text-shadow: 0 0 10px #00ff88; }
+  .amarillo .mx { color: #ffff00; text-shadow: 0 0 10px #ffff00; }
+  .rojo .mx { color: #ece6e8; text-shadow: 0 0 10px #ff0055; }
+
+  #carta {
+    margin-top: 5vh;
+    background: #111;
+    color: #fff;
+    width: clamp(220px, 60vw, 320px);
+    height: clamp(140px, 30vh, 200px);
+    border-radius: 15px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 0 25px rgba(255,255,255,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+  }
+  #carta::before {
+    content: '';
+    position: absolute;
+    top: -5px; left: -5px; right: -5px; bottom: -5px;
+    border-radius: 20px;
+    border: 3px solid violet;
+    box-shadow: 0 0 20px violet, 0 0 40px violet, 0 0 60px violet;
+    animation: neon-border 2s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes neon-border {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .carta-texto {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 5px;
+  }
+
+  #volverBtn {
+    margin-top: 2vh;
+    padding: 0.6rem 1.5rem;
+    border: none;
+    background: #ff0040;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+  }
+
+  /* Ajustes para pantallas grandes (TV/PC) */
+  @media (min-width: 1200px) {
+    .mazos { gap: 60px; }
+    .mazo { width: 220px; height: 280px; font-size: 1.3rem; }
+    #carta { width: 350px; height: 220px; font-size: 1.2rem; }
+  }
+
+  /* Ajustes para móviles */
+  @media (max-width: 600px) {
+    .mazos { gap: 20px; flex-direction: column; }
+    .mazo { width: 70%; height: 160px; }
+    #carta { width: 90%; height: auto; padding: 20px; }
+  }
