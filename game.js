@@ -176,7 +176,11 @@ const sonidos = [
   document.getElementById('sound3'),
   document.getElementById('sound4'),
   document.getElementById('sound5'),
-  document.getElementById('sound6')
+  document.getElementById('sound6'),
+  document.getElementById('sound7'),
+  document.getElementById('sound8'),
+  document.getElementById('sound9'),
+  document.getElementById('sound10'),
 ];
 
 let sonidoIndex = 0; // índice del sonido actual
