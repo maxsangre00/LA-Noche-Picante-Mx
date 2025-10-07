@@ -180,7 +180,7 @@ const sonidos = [
   document.getElementById('sound7'),
   document.getElementById('sound8'),
   document.getElementById('sound9'),
-  document.getElementById('sound10'),
+  document.getElementById('sound10')
 ];
 
 let sonidoIndex = 0; // índice del sonido actual
