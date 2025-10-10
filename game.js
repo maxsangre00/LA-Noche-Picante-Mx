@@ -180,7 +180,27 @@ const sonidos = [
   document.getElementById('sound7'),
   document.getElementById('sound8'),
   document.getElementById('sound9'),
-  document.getElementById('sound10')
+  document.getElementById('sound10'),
+  document.getElementById('sound11'),
+  document.getElementById('sound12'),
+  document.getElementById('sound13'),
+  document.getElementById('sound14'),
+  document.getElementById('sound15'),
+  document.getElementById('sound16'),
+  document.getElementById('sound17'),
+  document.getElementById('sound18'),
+  document.getElementById('sound19'),
+  document.getElementById('sound20'),
+  document.getElementById('sound21'),
+  document.getElementById('sound22'),
+  document.getElementById('sound23'),
+  document.getElementById('sound24'),
+  document.getElementById('sound25'),
+  document.getElementById('sound26'),
+  document.getElementById('sound27'),
+  document.getElementById('sound28'),
+  document.getElementById('sound29'),
+  document.getElementById('sound30')
 ];
 
 let sonidoIndex = 0; // índice del sonido actual
