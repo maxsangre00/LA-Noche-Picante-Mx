@@ -166,3 +166,32 @@
     .mazo { width: 70%; height: 160px; }
     #carta { width: 90%; height: auto; padding: 20px; }
   }
+
+
+ #pantallaPeligro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: red;
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+  animation: parpadeoFondo 0.5s infinite alternate;
+}
+
+#contadorPicante {
+  font-size: 6rem;
+  font-weight: 900;
+  margin-top: 20px;
+  text-shadow: 0 0 30px yellow;
+}
+
+@keyframes parpadeoFondo {
+  0% { background-color: #ff0000; color: white; text-shadow: 0 0 10px yellow; }
+  100% { background-color: #800000; color: yellow; text-shadow: 0 0 25px white; }
+}

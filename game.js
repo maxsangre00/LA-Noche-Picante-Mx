@@ -1,10 +1,10 @@
 
 const mazos = {
   verde: [
-    "¿Te gusta besar apasionadamente?",
-    "¿Alguna vez has tenido un encuentro espontáneo?",
-    "¿Te excita el coqueteo en público?",
-    "¿Has enviado fotos subidas de tono alguna vez?",
+    "¿Te gusta besar apasionadamente?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
+    "¿Alguna vez has tenido un encuentro espontáneo?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
+    "¿Te excita el coqueteo en público?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
+    "¿Has enviado fotos subidas de tono alguna vez?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
     "¿Cuál es tu fantasía más atrevida?",
     "¿Prefieres tomar la iniciativa o que te la tomen?",
     "¿Has tenido un 'one night stand'?",
@@ -55,10 +55,10 @@ const mazos = {
   ],
   
   amarillo: [
-    "¿Has tenido un sueño erótico con alguien del trabajo?",
-    "¿Te gustaría probar un juguete sexual alguna vez?",
-    "¿Alguna vez has tenido un beso robado?",
-    "¿Te excita la idea de hacerlo en lugares prohibidos?",
+    "¿Has tenido un sueño erótico con alguien del trabajo?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
+    "¿Te gustaría probar un juguete sexual alguna vez?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
+    "¿Alguna vez has tenido un beso robado?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
+    "¿Te excita la idea de hacerlo en lugares prohibidos?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
     "¿Has sentido atracción por alguien mucho mayor?",
     "¿Prefieres recibir o dar masajes sensuales?",
     "¿Alguna vez has enviado mensajes picantes sin querer?",
@@ -108,10 +108,10 @@ const mazos = {
   ],
   
   rojo: [
-    "¿Has hecho un striptease alguna vez?",
-    "¿Te gustaría experimentar en lugares públicos?",
-    "¿Has tenido un encuentro salvaje e intenso?",
-    "¿Te excita la idea de juegos atrevidos?",
+    "¿Has hecho un striptease alguna vez?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
+    "¿Te gustaría experimentar en lugares públicos?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
+    "¿Has tenido un encuentro salvaje e intenso?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
+    "¿Te excita la idea de juegos atrevidos?<br><br><strong>Sino quieres contestar Bebe 1 shots</strong>",
     "¿Alguna vez has tenido fantasías extremas?",
     "¿Prefieres intensidad o lentitud en la intimidad?",
     "¿Te excitan los roles atrevidos en la intimidad?",
@@ -231,22 +231,84 @@ function animarSeleccion(callback){
   step();
 }
 
-function mostrarCarta(mazo){
+function mostrarCarta(mazo) {
   let disponibles = mazos[mazo].filter(c => !used[mazo].includes(c));
-  if(disponibles.length === 0){
+
+  if (disponibles.length === 0) {
     cartaEl.innerHTML = "Ya no hay más cartas en el mazo " + mazo;
-  } else {
-    let carta = disponibles[Math.floor(Math.random()*disponibles.length)];
-    used[mazo].push(carta);
-    cartaEl.innerHTML = carta;
+    cartaEl.style.display = "flex";
+    volverBtn.style.display = "inline-block";
+    mazosDiv.style.display = "none";
+    startBtn.style.display = "none";
+    exitBtn.style.display = "none";
+    return;
   }
 
+  let carta = disponibles[Math.floor(Math.random() * disponibles.length)];
+  used[mazo].push(carta);
+
+  // ⚠️ PREGUNTAS PICANTES ESPECIALES DEL MAZO ROJO
+  if (mazo === "rojo") {
+    const preguntaIndex = used.rojo.length;
+    const preguntasPicantes = {
+      1: "Mata a belen 😈",
+      2: "Mójale la oreja 💦",
+      3: "Pícale un ojo 👁️",
+      4: "Dile algo pervertido 😏",
+      5: "Dale un pico a Stella 💋",
+      6: "Pícale el ojo 👀",
+      7: "Elige uno y pátéalo 👣",
+      8: "¡Mátalo! 💀"
+    };
+
+    if (preguntasPicantes[preguntaIndex]) {
+      const pantalla = document.getElementById("pantallaPeligro");
+      const contadorEl = document.getElementById("contadorPicante");
+      const sirena = document.getElementById("sirenaAudio");
+
+      // Mostrar pantalla + reproducir sirena
+      pantalla.style.display = "flex";
+      cartaEl.style.display = "none";
+      volverBtn.style.display = "none";
+      mazosDiv.style.display = "none";
+      startBtn.style.display = "none";
+      exitBtn.style.display = "none";
+
+      sirena.currentTime = 0;
+      sirena.play();
+
+      // 🔢 Contador regresivo de 10 a 0
+      let contador = 10;
+      contadorEl.textContent = contador;
+
+      const interval = setInterval(() => {
+        contador--;
+        contadorEl.textContent = contador;
+      }, 1000);
+
+      // Esperar 10 segundos
+      setTimeout(() => {
+        clearInterval(interval);
+        sirena.pause();
+        pantalla.style.display = "none";
+        cartaEl.innerHTML = `🔥 ${preguntasPicantes[preguntaIndex]} 🔥<br><br><strong>Si no lo haces... ¡Bebe 1 shot!</strong>`;
+        cartaEl.style.display = "flex";
+        volverBtn.style.display = "inline-block";
+      }, 10000);
+
+      return;
+    }
+  }
+
+  // Carta normal
+  cartaEl.innerHTML = carta;
   cartaEl.style.display = "flex";
   volverBtn.style.display = "inline-block";
   mazosDiv.style.display = "none";
   startBtn.style.display = "none";
   exitBtn.style.display = "none";
 }
+
 
 // CLICK: iniciar juego
 startBtn.addEventListener('click', () => {
